@@ -4,7 +4,7 @@
 * Dane Springmeyer, 2014 [Processing OpenStreetMap Into Vector Tiles](https://vimeo.com/92032328)
 * Dane Springmeyer, 2014 - [Vector tiles for fast custom maps](https://vimeo.com/106228141)
 * Dane Springmeyer, 2015 - [The State of Vector Tiles](https://www.youtube.com/watch?v=se2cd3BMYRY)
-* [Advanced CartoCSS Techniques — Alan McConchie, Stamen Design, Seth Fitzsimmons](https://vimeo.com/106848543)
+* Alan McConchie, Stamen Design, Seth Fitzsimmons, 2014 - [Advanced CartoCSS Techniques](https://vimeo.com/106848543)
 * Andy Allan, 2014 - [Lightning Map Tiles](https://www.youtube.com/watch?v=NoLJHgqDCzc)
 * [How Simplicity Will Save GIS - Vladimir Agafonkin](https://vimeo.com/106112939)
 * [Mobile vector map rendering with Mapbox tools — Justin Miller, Mapbox](https://vimeo.com/107472767)
