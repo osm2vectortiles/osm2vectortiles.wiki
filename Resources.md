@@ -1,12 +1,12 @@
 ## Talks
 
-[Vector Tiles for Distributed, High Performance Rendering of OSM](https://vimeo.com/68095142)
+[Vector Tiles for Distributed, High Performance Rendering of OSM](https://vimeo.com/68095142)  
 Dane Springmeyer, 2013
 
-[Processing OpenStreetMap Into Vector Tiles](https://vimeo.com/92032328)
+[Processing OpenStreetMap Into Vector Tiles](https://vimeo.com/92032328)  
 Dane Springmeyer, 2014 
 
-[Vector tiles for fast custom maps](https://vimeo.com/106228141)
+[Vector tiles for fast custom maps](https://vimeo.com/106228141)  
 Dane Springmeyer, 2014
 
 * Dane Springmeyer, 2015 - [The State of Vector Tiles](https://www.youtube.com/watch?v=se2cd3BMYRY)
