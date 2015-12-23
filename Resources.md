@@ -32,7 +32,7 @@ Justin Miller, Mapbox, 2014
 Alan McConchie, Stamen Design, Seth Fitzsimmons, Stamen Design, 2014
 
 [SotM 2015 Vector Rendering Panel](https://www.youtube.com/watch?v=0RA5k7J5Sw0)  
-https://www.youtube.com/watch?v=0RA5k7J5Sw0
+Mike Migurski, Matt Blair, Tangram, Konstantin Käfer, Mapbox GL, Steve Gifford, WhirlyGlobe Maply, Hannes Janetzek, OpenScienceMap
 
 [Vimeo videos: OpenStreetMap US](https://vimeo.com/openstreetmapus/videos/sort:plays/format:detail)  
 [Vimeo videos: FOSS4G](https://vimeo.com/foss4g/videos/sort:plays/format:detail)  
