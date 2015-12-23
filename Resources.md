@@ -1,6 +1,6 @@
 ## Reading Resources about Vector Tiles
 * Vector tiles specification: https://github.com/mapbox/vector-tile-spec
-* Vector tiles on Wikipedia: https://en.wikipedia.org/wiki/Vector_tiles Wikipedia
+* Vector tiles on Wikipedia: https://en.wikipedia.org/wiki/Vector_tiles
 * Attempt of an intro to Vector Tiles: http://giswiki.hsr.ch/Vector_Tiles
 
 ## Talks about Vector Tiles
