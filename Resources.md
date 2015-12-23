@@ -8,4 +8,4 @@
 * Andy Allan, 2014 - [Lightning Map Tiles](https://www.youtube.com/watch?v=NoLJHgqDCzc)
 * Vladimir Agafonkin, 2014 - [How Simplicity Will Save GIS](https://vimeo.com/106112939)
 * Justin Miller, Mapbox, 2014 - [Mobile vector map rendering with Mapbox tools](https://vimeo.com/107472767)
-* [Running Your Own Rendering Infrastructure — Alan McConchie, Stamen Design, Seth Fitzsimmons, Stamen Design](https://vimeo.com/107531947)
+* Alan McConchie, Stamen Design, Seth Fitzsimmons, Stamen Design - [Running Your Own Rendering Infrastructure](https://vimeo.com/107531947)
