@@ -1,4 +1,9 @@
-## Talks
+## Reading Resources about Vector Tiles
+* Vector tiles specification: https://github.com/mapbox/vector-tile-spec
+* Vector tiles on Wikipedia: https://en.wikipedia.org/wiki/Vector_tiles Wikipedia
+* Attempt of an intro to Vector Tiles: http://giswiki.hsr.ch/Vector_Tiles
+
+## Talks about Vector Tiles
 
 [Vector Tiles for Distributed, High Performance Rendering of OSM](https://vimeo.com/68095142)  
 Dane Springmeyer, 2013
