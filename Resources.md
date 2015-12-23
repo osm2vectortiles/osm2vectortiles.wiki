@@ -6,6 +6,6 @@
 * Dane Springmeyer, 2015 - [The State of Vector Tiles](https://www.youtube.com/watch?v=se2cd3BMYRY)
 * Alan McConchie, Stamen Design, Seth Fitzsimmons, 2014 - [Advanced CartoCSS Techniques](https://vimeo.com/106848543)
 * Andy Allan, 2014 - [Lightning Map Tiles](https://www.youtube.com/watch?v=NoLJHgqDCzc)
-* [How Simplicity Will Save GIS - Vladimir Agafonkin](https://vimeo.com/106112939)
+* Vladimir Agafonkin, 2014 - [How Simplicity Will Save GIS](https://vimeo.com/106112939)
 * [Mobile vector map rendering with Mapbox tools — Justin Miller, Mapbox](https://vimeo.com/107472767)
 * [Running Your Own Rendering Infrastructure — Alan McConchie, Stamen Design, Seth Fitzsimmons, Stamen Design](https://vimeo.com/107531947)
