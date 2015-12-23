@@ -28,7 +28,7 @@ Justin Miller, Mapbox, 2014
 [Running Your Own Rendering Infrastructure](https://vimeo.com/107531947)  
 Alan McConchie, Stamen Design, Seth Fitzsimmons, Stamen Design, 2014
 
-[Vimeo videos: OpenStreetMap US](https://vimeo.com/openstreetmapus/videos/sort:plays/format:detail)
-[Vimeo videos: FOSS4G](https://vimeo.com/foss4g/videos/sort:plays/format:detail)
+[Vimeo videos: OpenStreetMap US](https://vimeo.com/openstreetmapus/videos/sort:plays/format:detail)  
+[Vimeo videos: FOSS4G](https://vimeo.com/foss4g/videos/sort:plays/format:detail)  
 
 
