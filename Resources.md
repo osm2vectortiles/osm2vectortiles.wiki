@@ -18,6 +18,9 @@ Alan McConchie, Stamen Design, Seth Fitzsimmons, 2014
 [Lightning Map Tiles](https://www.youtube.com/watch?v=NoLJHgqDCzc)  
 Andy Allan, 2014
 
+[OpenStreetMap Carto](https://www.youtube.com/watch?v=fO5kWIXmsrA)
+Andy Allan, 2015
+
 [How Simplicity Will Save GIS](https://vimeo.com/106112939)  
 [2015 edition](https://vimeo.com/album/3605087/video/142115161)  
 Vladimir Agafonkin, 2014, 2015
@@ -27,9 +30,6 @@ Justin Miller, Mapbox, 2014
 
 [Running Your Own Rendering Infrastructure](https://vimeo.com/107531947)  
 Alan McConchie, Stamen Design, Seth Fitzsimmons, Stamen Design, 2014
-
-[OpenStreetMap Carto](https://www.youtube.com/watch?v=fO5kWIXmsrA)
-Andy Allan, 2015
 
 [Vimeo videos: OpenStreetMap US](https://vimeo.com/openstreetmapus/videos/sort:plays/format:detail)  
 [Vimeo videos: FOSS4G](https://vimeo.com/foss4g/videos/sort:plays/format:detail)  
