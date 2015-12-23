@@ -1,6 +1,6 @@
 ## Vector tile rendering
 
-* Dane Springmeyer, 2013 [Vector Tiles for Distributed, High Performance Rendering of OSM](https://vimeo.com/68095142)
+* Dane Springmeyer, 2013 - [Vector Tiles for Distributed, High Performance Rendering of OSM](https://vimeo.com/68095142)
 * Dane Springmeyer, [ - The State of Vector Tiles](https://www.youtube.com/watch?v=se2cd3BMYRY)
 * [Dane Springmeyer - Vector tiles for fast custom maps](https://vimeo.com/106228141)
 * Dane Springmeyer, 2014 April [Processing OpenStreetMap Into Vector Tiles](https://vimeo.com/92032328)
