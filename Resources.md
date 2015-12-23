@@ -18,8 +18,9 @@ Alan McConchie, Stamen Design, Seth Fitzsimmons, 2014
 [Lightning Map Tiles](https://www.youtube.com/watch?v=NoLJHgqDCzc)  
 Andy Allan, 2014
 
-[How Simplicity Will Save GIS](https://vimeo.com/106112939) [2015](https://vimeo.com/album/3605087/video/142115161)  
-Vladimir Agafonkin, 2014
+[How Simplicity Will Save GIS](https://vimeo.com/106112939)  
+[2015](https://vimeo.com/album/3605087/video/142115161)  
+Vladimir Agafonkin, 2014, 2015
 
 [Mobile vector map rendering with Mapbox tools](https://vimeo.com/107472767)  
 Justin Miller, Mapbox, 2014
