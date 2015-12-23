@@ -18,7 +18,7 @@ Alan McConchie, Stamen Design, Seth Fitzsimmons, 2014
 [Lightning Map Tiles](https://www.youtube.com/watch?v=NoLJHgqDCzc)  
 Andy Allan, 2014
 
-[OpenStreetMap Carto](https://www.youtube.com/watch?v=fO5kWIXmsrA)
+[OpenStreetMap Carto](https://www.youtube.com/watch?v=fO5kWIXmsrA)  
 Andy Allan, 2015
 
 [How Simplicity Will Save GIS](https://vimeo.com/106112939)  
