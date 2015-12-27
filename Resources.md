@@ -17,6 +17,9 @@ Dane Springmeyer, 2014
 [The State of Vector Tiles](https://www.youtube.com/watch?v=se2cd3BMYRY)  
 Dane Springmeyer, 2015
 
+[Cartographic design in GL maps: beyond zoom levels and raster tiles](https://2015.foss4g-na.org/session/cartographic-design-gl-maps-beyond-zoom-levels-and-raster-tiles)  
+Nicki Dlugash, 2015
+
 [Advanced CartoCSS Techniques](https://vimeo.com/106848543)  
 Alan McConchie, Stamen Design, Seth Fitzsimmons, 2014
 
