@@ -14,7 +14,7 @@ Dane Springmeyer, 2014
 [Vector tiles for fast custom maps](https://vimeo.com/106228141)  
 Dane Springmeyer, 2014
 
-[The State of Vector Tiles](https://www.youtube.com/watch?v=se2cd3BMYRY)  
+[The State of Vector Tiles](https://2015.foss4g-na.org/session/state-vector-tiles)  
 Dane Springmeyer, 2015
 
 [Cartographic design in GL maps: beyond zoom levels and raster tiles](https://2015.foss4g-na.org/session/cartographic-design-gl-maps-beyond-zoom-levels-and-raster-tiles)  
