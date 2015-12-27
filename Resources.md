@@ -30,6 +30,9 @@ Andy Allan, 2015
 [2015 edition](https://vimeo.com/album/3605087/video/142115161)  
 Vladimir Agafonkin, 2014, 2015
 
+[Leaflet, WebGL and the Future of Web Mapping](https://www.youtube.com/watch?v=lj4SS1NTqyY)  
+Vladimir Agafonkin. 2015
+
 [Mobile vector map rendering with Mapbox tools](https://vimeo.com/107472767)  
 Justin Miller, Mapbox, 2014
 
