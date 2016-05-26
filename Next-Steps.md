@@ -13,7 +13,7 @@ However, if you're looking to scale up, tiling a large area such as a country or
 
 1. Import the OSM PBF into PostGIS
 2. Generate jobs and submit to be processed (eg: RabbitMQ, Beanstalk, etc.)
-3. Render the first planet MBtiles
+3. Render the first planet MBtiles. All job MBtiles are stored on some shared storage (eg: S3, mock-S3, NFS ...)
 4. Update the OSM PostGIS import with the latest diffs
 5. Use "docker-compose up changed-tiles" to get a list of changed tiles and only render those
 6. Submit these changed tiles to be processed
@@ -33,15 +33,19 @@ Much of the steps follow the official [documentation](http://osm2vectortiles.org
 
 ## Download
 
+This follows the documentation
+
 `wget http://ftp5.gwdg.de/pub/misc/openstreetmap/planet.openstreetmap.org/pbf/planet-latest.osm.pbf`
 
 ## Import
 
+This follows the documentation
+
 1. `git clone https://github.com/osm2vectortiles/osm2vectortiles.git`
 2. `cd osm2vectortiles`
-3. `Move planet-latest.osm.pbf to osm2vectortiles/export`
+3. Move planet-latest.osm.pbf to osm2vectortiles/export
 4. `docker-compose up import-external`
-5. `docker-compose up import-osm (this will take some time)`
+5. `docker-compose up import-osm` (this will take some time)
 6. `docker-compose up import-sql`
 
 ## Render
