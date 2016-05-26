@@ -16,9 +16,9 @@ The following instructions are an attempt to merge the bits and pieces of issues
 1. Import the OSM PBF into PostGIS
 2. Generate jobs and submit to be processed (eg: RabbitMQ, Beanstalk, etc.)
 3. Render the first planet MBtiles. All job MBtiles are stored on some shared storage (eg: S3, mock-S3, NFS ...)
-4. Merge each of the distributed MBtiles into the main MBtiles
-5. Update the OSM PostGIS import with the latest diffs
-6. Use "docker-compose up changed-tiles" to get a list of changed tiles and only render those
+4. Merge each of the distributed MBtiles into the main Planet MBtiles
+5. Update the OSM PostGIS import with the latest diffs or a new import
+6. Use `docker-compose up changed-tiles` to get a list of changed tiles and only render those
 7. Submit these changed tiles to be processed
 8. Only if the base mapping changes do you re-render the entire planet MBtiles
 
@@ -63,7 +63,7 @@ Here you start to deviate from the documentation
 
 ## Merge MBtiles
 
-For just the first MBtiles, you need to merge all the MBtiles. This currently works specifically if you're not using an online cloud service:
+For just the initial Planet MBtiles, you need to merge all the MBtiles. This currently works specifically if you're not using an online cloud service however it can be adapted to use Amazon S3:
 
 1. `sudo apt-get install sqlite3`
 2. `export MOCKS3_URI=http://localhost:[port]/osm2vectortiles-jobs`
@@ -77,11 +77,13 @@ For just the first MBtiles, you need to merge all the MBtiles. This currently wo
 
 ## Updates
 
-Updates are performed on a rolling basis, where either a new OSM pbf is downloaded or 
+Updates are performed on a rolling basis, where either a new OSM pbf is downloaded or diffs are applied.
 
 ## Changing the Mapping
 
 If you do go ahead and change the mapping, you will need to regenerate the base Planet MBtiles
+
+[How to update the mapping here]
 
 # Benchmarks
 
