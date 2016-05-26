@@ -37,11 +37,13 @@ Updates are performed on a rolling basis, where either a new OSM pbf is download
 
 Here's what you can expect. Feel free to add your results if they significantly improve on here and how you achieved it:
 
-`Import the Planet into PostGIS: 40hrs`
+`Import the Planet into PostGIS from PBF: 40hrs`
 
-`Render the Planet from scratch: 1-2 weeks (highly variable)`
+`Generate all the jobs and submit to RabbitMQ: 8hrs`
 
-`Update the Planet with diffs:`
+`Render the Planet MBtiles from scratch: 1-2 weeks to months (highly variable)`
+
+`Update the Planet with PBF diffs:`
 
 `Calculate changed tiles:`
 
