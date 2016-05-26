@@ -4,3 +4,8 @@ If you've gotten this far, you've already explored the [documentation](http://os
 
 However, tiling a large area such as a country or even the planet requires significant compute resources and either requires moving the cloud or having significant local machines.
 
+## Prerequisites
+
+* Amazon S3 (used for production 
+
+
