@@ -1,3 +1,5 @@
+[For now this assumes a single machine, I'll need some input for AWS setup]
+
 If you've gotten this far, you've already explored the [documentation](http://osm2vectortiles.org/docs/) and likely have a small import serving a basic webservice. That documentation will get you a nice mbtiles extract for a small area, like a city or province quite quickly.
 
 However, if you're looking to scale up, tiling a large area such as a country or even the planet requires significant compute resources and either requires moving to the cloud or having significant local infrastructure. Typically storage and RAM aren't the limitations (only need 150GB for PostGIS, 50GB for the final MBtiles and perhaps 64GB of RAM for PostGIS) but CPUs are.
@@ -8,8 +10,8 @@ The following instructions are an attempt to merge the bits and pieces of issues
 
 * Amazon AWS (used for the production of the mbtiles you can download right now! However, the costs add up)
 * Google GCE (not used here, but another cloud option with different pricing. You will have to adapt the AWS to suit your needs)
-* Non-Cloud Cluster (there's many ways to setup the cluster with different networking and management options, so you may need to adapt the instructions to your specific setup)
-* Single Server (this may not be the most accessible or powerful option but you may have this through a University. This is also the easiest to setup)
+* Non-Cloud Cluster (there's many ways to setup the cluster with different networking and management options, so you may need to adapt the instructions to your specific setup. Docker Swarm may be an option)
+* Single Server (this may not be the most accessible or powerful option but you may have this through a University. This would be suitable for probably at most a country scale rendering. This is also the easiest to setup)
 
 # High-level Flow
 
@@ -42,24 +44,26 @@ This follows the documentation
 2. `cd osm2vectortiles`
 3. Move planet-latest.osm.pbf to osm2vectortiles/export
 4. `docker-compose up import-external`
-5. `docker-compose up import-osm` this will take some time
+5. `docker-compose up import-osm` this will take some time, see Benchmarks below.
 6. `docker-compose up import-sql`
 7. Edit docker-compose.yml, setting the BBOX to be "-180, -85, 180, 85" or similar and MAX_ZOOM to be "14"
 
 ## Submit Jobs & Render
 
-Here you start to deviate from the documentation
+Here you start to deviate from the main documentation
 
-1. `docker-compose run generate-jobs python generate_jobs.py pyramid 0 0 0 --job-zoom=14 > jobs.json` This will take some time. Save the jobs.json file for later so you don't need to regenerate if you need to do a full re-rendering
+[what differences and substeps do you have for Amazon AWS?]
+
+1. `docker-compose run generate-jobs python generate_jobs.py pyramid 0 0 0 --job-zoom=14 > jobs.json` [is this correct? how do you structure your jobs? Sounds like you do 8-14 as one job, 65536 jobs, so something like a for loop of 0..255, 0..255 just adding on new jobs to jobs.json] This will take some time. Save the jobs.json file for later so you don't need to regenerate if you need to do a full re-rendering
 2. `docker-compose scale export-worker=8`
 3. `docker-compose up rabbitmq` in a separate tab
-4. `export AMQP_URI=amqp://osm:osm@localhost:5672/` in the main tab (assuming localhost is where you're running RabbitMQ)
+4. `export AMQP_URI=amqp://osm:osm@localhost:5672/` in the main tab (assuming localhost:5672 is where you're running RabbitMQ)
 5. `Install pipecat`
    1. `wget -O pipecat https://github.com/lukasmartinelli/pipecat/releases/download/v0.2/pipecat_linux_amd64`
    2. `chmod +x pipecat`
 6. `cat jobs.json | ./pipecat publish jobs`
 7. `docker-compose up export-worker` At which point, you can watch the progress at http://localhost:15672, "Queues" tab. This will likely take awhile!
-8. **[Fix broken tiles]**
+8. **[Detect and Fix broken tiles?]**
 
 ## Merge MBtiles
 
