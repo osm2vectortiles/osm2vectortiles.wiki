@@ -29,7 +29,7 @@ Much of the steps follow the official [documentation](http://osm2vectortiles.org
 
 ## Render
 
-# Updates
+## Updates
 
 Updates are performed on a rolling basis, where either a new OSM pbf is downloaded 
 
