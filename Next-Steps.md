@@ -16,10 +16,11 @@ The following instructions are an attempt to merge the bits and pieces of issues
 1. Import the OSM PBF into PostGIS
 2. Generate jobs and submit to be processed (eg: RabbitMQ, Beanstalk, etc.)
 3. Render the first planet MBtiles. All job MBtiles are stored on some shared storage (eg: S3, mock-S3, NFS ...)
-4. Update the OSM PostGIS import with the latest diffs
-5. Use "docker-compose up changed-tiles" to get a list of changed tiles and only render those
-6. Submit these changed tiles to be processed
-7. Only if the base mapping changes do you re-render the entire planet MBtiles
+4. Merge each of the distributed MBtiles into the main MBtiles
+5. Update the OSM PostGIS import with the latest diffs
+6. Use "docker-compose up changed-tiles" to get a list of changed tiles and only render those
+7. Submit these changed tiles to be processed
+8. Only if the base mapping changes do you re-render the entire planet MBtiles
 
 # Processing Steps
 
@@ -45,7 +46,7 @@ This follows the documentation
 6. `docker-compose up import-sql`
 7. Edit docker-compose.yml, setting the BBOX to be "-180, -85, 180, 85" or similar and MAX_ZOOM to be "14"
 
-## Submit Jobs & Tile
+## Submit Jobs & Render
 
 Here you start to deviate from the documentation
 
@@ -60,11 +61,27 @@ Here you start to deviate from the documentation
 7. `docker-compose up export-worker` At which point, you can watch the progress at http://localhost:15672, "Queues" tab.
 8. (Fix broken tiles)
 
-## Render
+## Merge MBtiles
+
+For just the first MBtiles, you need to merge all the MBtiles. This currently works specifically if you're not using an online cloud service:
+
+1. `sudo apt-get install sqlite3`
+2. `export MOCKS3_URI=http://localhost:[port]/osm2vectortiles-jobs`
+3. `curl $MOCKS3_URI| grep Key | cut -d “>” -f 2 | cut -d “<” -f 1 | grep mbtiles > mbtiles`
+4. `<mbtiles xargs -I % wget $MOCKS3_URI/% -O ~/mbtiles/%`
+5. `wget https://raw.githubusercontent.com/mapbox/mbutil/master/patch`
+6. `chmod +x patch`
+7. `mkdir output`
+8. `mv $(ls | sort -n | head -1) output/planet.mbtiles`
+9. `for i in *.mbtiles; do ./patch $i output/planet.mbtiles; done`
 
 ## Updates
 
-Updates are performed on a rolling basis, where either a new OSM pbf is downloaded
+Updates are performed on a rolling basis, where either a new OSM pbf is downloaded or 
+
+## Changing the Mapping
+
+If you do go ahead and change the mapping, you will need to regenerate the base Planet MBtiles
 
 # Benchmarks
 
