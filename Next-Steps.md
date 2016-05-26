@@ -85,24 +85,10 @@ Once you successfully have a Planet MBtiles rendered, I suggest you cleanup your
 
 ## Updates
 
-Updates are performed on a rolling basis, where either a new OSM pbf is downloaded or diffs are applied.
-
-You have two options, bring in the diffs or simply drop the PostGIS docker container and start up a new one. To perform diffs:
+Updates are performed on a rolling basis, where diffs are applied.
 
 1. Download all the daily changelogs since your last update to current from [here](http://planet.openstreetmap.org/replication/day/) 
 2. **[document this further]**
-
-~or~
-
-1. Download the next OSM PBF and place it in "import"
-2. And run:
-   1. `docker-compose up -d postgis`
-   2. `docker-compose up import external`
-   3. `docker-compose up import-osm`
-   4. `docker-compose up import-sql`
-
-***
-
 3. `docker-compose run changed-tiles`
 4. `docker-compose scale export-worker=8`
 5. `docker-compose up rabbitmq`
