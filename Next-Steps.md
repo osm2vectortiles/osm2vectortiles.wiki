@@ -2,11 +2,13 @@ If you've gotten this far, you've already explored the [documentation](http://os
 
 However, if you're looking to scale up, tiling a large area such as a country or even the planet requires significant compute resources and either requires moving to the cloud or having significant local infrastructure. Typically storage and RAM aren't the limitations (only need 150GB for PostGIS, 50GB for the final MBtiles and perhaps 64GB of RAM for PostGIS) but CPUs are.
 
+The following instructions are an attempt to merge the bits and pieces of issues, and some script-specific READMEs so that a single recipe may be used to generate a Planet MBtiles of your own.
+
 # Options for processing
 
 * Amazon AWS (used for the production of the mbtiles you can download right now! However, the costs add up)
 * Google GCE (not used here, but another cloud option with different pricing. You will have to adapt the AWS to suit your needs)
-* Non-Cloud Cluster (there's many ways to setup the cluster with different networking and management options, so you may need to adapt to your specific setup)
+* Non-Cloud Cluster (there's many ways to setup the cluster with different networking and management options, so you may need to adapt the instructions to your specific setup)
 * Single Server (this may not be the most accessible or powerful option but you may have this through a University. This is also the easiest to setup)
 
 # High-level Flow
@@ -19,25 +21,17 @@ However, if you're looking to scale up, tiling a large area such as a country or
 6. Submit these changed tiles to be processed
 7. Only if the base mapping changes do you re-render the entire planet MBtiles
 
-# Setup
-
-## Amazon AWS
-
-## Cluster
-
-## Single Machine
-
 # Processing Steps
 
 Much of the steps follow the official [documentation](http://osm2vectortiles.org/docs/) but there are points where you will deviate from the simpler instructions.
 
-Assuming you've setup your cluster and haven docker-compose, etc installed.
+Assuming you've setup your cluster and haven docker-compose, etc installed. These following steps will work on Amazon S3 or the single server setups.
 
 ## Download
 
 This follows the documentation
 
-`wget http://ftp5.gwdg.de/pub/misc/openstreetmap/planet.openstreetmap.org/pbf/planet-latest.osm.pbf`
+1. `wget http://ftp5.gwdg.de/pub/misc/openstreetmap/planet.openstreetmap.org/pbf/planet-latest.osm.pbf`
 
 ## Import
 
@@ -53,7 +47,15 @@ This follows the documentation
 
 ## Submit Jobs
 
-1. `docker-compose run generate-jobs python generate_jobs.py pyramid 0 0 0 --job-zoom=14 > jobs.json` Save the jobs.json file for later so you won't need to regenerate.
+Here you start to deviate from the documentation
+
+1. `docker-compose run generate-jobs python generate_jobs.py pyramid 0 0 0 --job-zoom=14 > jobs.json` This will take some time. Save the jobs.json file for later so you won't need to regenerate if you need to do a full re-rendering
+2. `docker-compose scale export-worker=8`
+3. `docker-compose up rabbitmq` in a separate tab
+4. `export AMQP_URI=amqp://osm:osm@localhost:5672/` in the main tab
+5. `Install pipecat`
+    1. `wget -O pipecat https://github.com/lukasmartinelli/pipecat/releases/download/v0.2/pipecat_linux_amd64`
+    2. `chmod +x pipecat`
 
 ## Render
 
@@ -75,7 +77,7 @@ Here's what you can expect. Feel free to add your results if they significantly 
 
 `Calculate changed tiles:`
 
-`Render the Planet with just the changed tiles: `
+`Render the Planet with just the changed tiles:`
  
 
 
