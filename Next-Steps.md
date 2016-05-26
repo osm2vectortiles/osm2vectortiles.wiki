@@ -13,7 +13,7 @@ The following instructions are an attempt to merge the bits and pieces of issues
 * Non-Cloud Cluster (there's many ways to setup the cluster with different networking and management options, so you may need to adapt the instructions to your specific setup. Docker Swarm may be an option)
 * Single Server (this may not be the most accessible or powerful option but you may have this through a University. This would be suitable for probably at most a country scale rendering. This is also the easiest to setup)
 
-# High-level Flow
+# High-level Process
 
 1. Import the OSM PBF into PostGIS
 2. Generate jobs and submit to be processed (eg: RabbitMQ, Beanstalk, etc.)
