@@ -11,6 +11,8 @@ However, if you're looking to scale up, tiling a large area such as a country or
 * Non-Cloud Cluster (there's many ways to setup the cluster with different networking and management options, so you may need to adapt to your specific setup)
 * Single Server (this may not be the most accessible or powerful option but you may have this through a University. This is also the easiest to setup)
 
+# Process
+
 ## Setup
 
 ### Amazon AWS
@@ -31,6 +33,17 @@ Much of the steps follow the official [documentation](http://osm2vectortiles.org
 
 ## Updates
 
-Updates are performed on a rolling basis, where either a new OSM pbf is downloaded 
+Updates are performed on a rolling basis, where either a new OSM pbf is downloaded
+
+# Benchmarks
+
+Here's what you can expect:
+
+Import the Planet into PostGIS: 40hrs
+Render the Planet from scratch: 1-2 weeks (highly variable)
+Update the Planet with diffs:
+Calculate changed tiles:
+Render the Planet with just the changed tiles: 
+ 
 
 
