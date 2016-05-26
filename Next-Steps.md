@@ -32,7 +32,7 @@ Assuming you've setup your cluster and haven docker-compose, etc installed. Thes
 
 This follows the documentation
 
-1. `wget http://ftp5.gwdg.de/pub/misc/openstreetmap/planet.openstreetmap.org/pbf/planet-latest.osm.pbf`
+1. `wget http://ftp5.gwdg.de/pub/misc/openstreetmap/planet.openstreetmap.org/pbf/planet-latest.osm.pbf` and place it in "import"
 
 ## Import
 
@@ -79,9 +79,9 @@ For just the initial Planet MBtiles, you need to merge all the MBtiles. This cur
 
 Once you successfully have a Planet MBtiles rendered, I suggest you cleanup your old Docker containers
 
-1. `$ docker ps -a | grep 'mock' | awk '{print $1}' | xargs --no-run-if-empty docker rm`
-2. `$ docker ps -a | grep 'rabbit' | awk '{print $1}' | xargs --no-run-if-empty docker rm`
-3. ``$ docker ps -a | grep 'export' | awk '{print $1}' | xargs --no-run-if-empty docker rm`
+1. `docker ps -a | grep 'mock' | awk '{print $1}' | xargs --no-run-if-empty docker rm`
+2. `docker ps -a | grep 'rabbit' | awk '{print $1}' | xargs --no-run-if-empty docker rm`
+3. `docker ps -a | grep 'export' | awk '{print $1}' | xargs --no-run-if-empty docker rm`
 
 ## Updates
 
@@ -94,15 +94,31 @@ You have two options, bring in the diffs or simply drop the PostGIS docker conta
 
 ~or~
 
-1. Download the next OSM PBF
+1. Download the next OSM PBF and place it in "import"
 2. And run:
    1. `docker-compose up -d postgis`
    2. `docker-compose up import external`
    3. `docker-compose up import-osm`
    4. `docker-compose up import-sql`
 
+***
+
 3. `docker-compose run changed-tiles`
-4. `
+4. `docker-compose scale export-worker=8`
+5. `docker-compose up rabbitmq`
+6. `cat export/tiles.txt | ./pipecat publish jobs`
+7. `docker-compose up export-worker` again, this may take some time!
+8. Merge:
+   1. `sudo apt-get install sqlite3`
+   2. `export MOCKS3_URI=http://localhost:[port]/osm2vectortiles-jobs`
+   3. Make sure your current working directory is clean of previous merge jobs
+   4. `curl $MOCKS3_URI| grep Key | cut -d “>” -f 2 | cut -d “<” -f 1 | grep mbtiles > mbtiles`
+   5. `<mbtiles xargs -I % wget $MOCKS3_URI/% -O ~/mbtiles/%`
+   6. `wget https://raw.githubusercontent.com/mapbox/mbutil/master/patch`
+   7. `chmod +x patch`
+   8. `mkdir output`
+   9. `cp [olddir]/planet.mbtiles output/planet.mbtiles`
+   10. `for i in *.mbtiles; do ./patch $i output/planet.mbtiles; done`
 
 ## Changing the Mapping
 
@@ -126,4 +142,3 @@ Here's what you can expect. Feel free to add your results especially if they sig
 
 `Render the Planet with just the changed tiles:`
  
-
