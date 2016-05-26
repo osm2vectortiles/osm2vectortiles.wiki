@@ -11,6 +11,14 @@ However, if you're looking to scale up, tiling a large area such as a country or
 
 # High-level Flow
 
+1. Import the OSM PBF into PostGIS
+2. Generate jobs and submit to be processed (eg: RabbitMQ, Beanstalk, etc.)
+3. Render the first planet.mbtiles
+4. Update the OSM PostGIS import with the latest diffs
+5. Use "docker-compose up changed-tiles" to get a list of changed tiles and only render those
+6. Submit these changed tiles to be processed
+7. Only if the base mapping changes do you re-render the entire planet MBtiles
+
 # Setup
 
 ## Amazon AWS
