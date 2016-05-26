@@ -1,15 +1,15 @@
 # Scaling Up
 
-If you've gotten this far, you've already explored the [documentation](http://osm2vectortiles.org/docs/). That documentation will get you a nice mbtiles extract for a small area, like a city or province quite quickly.
+If you've gotten this far, you've already explored the [documentation](http://osm2vectortiles.org/docs/) and likely have a small import serving a basic webservice. That documentation will get you a nice mbtiles extract for a small area, like a city or province quite quickly.
 
-However, tiling a large area such as a country or even the planet requires significant compute resources and either requires moving the cloud or having significant local machines. Typically storage and RAM aren't the limitations (only need 150GB for PostGIS, 50GB for the final MBtiles and perhaps 64GB of RAM for PostGIS).
+However, if you're looking to scale up, tiling a large area such as a country or even the planet requires significant compute resources and either requires moving to the cloud or having significant local infrastructure. Typically storage and RAM aren't the limitations (only need 150GB for PostGIS, 50GB for the final MBtiles and perhaps 64GB of RAM for PostGIS) but CPUs are.
 
 ## Options for processing
 
 * Amazon AWS (used for the production of the mbtiles you can download right now! However, the costs add up)
 * Google GCE (not used here, but another cloud option with different pricing. You will have to adapt the AWS to suit your needs)
 * Non-Cloud Cluster (there's many ways to setup the cluster with different networking and management options, so you may need to adapt to your specific setup)
-* Single Server (this may not be the most accessible or powerful option but you may have this through a University)
+* Single Server (this may not be the most accessible or powerful option but you may have this through a University. This is also the easiest to setup)
 
 ## Setup
 
@@ -18,5 +18,19 @@ However, tiling a large area such as a country or even the planet requires signi
 ### Cluster
 
 ### Single Machine
+
+# Processing
+
+Much of the steps follow the official [documentation](http://osm2vectortiles.org/docs/) but there are points where you will deviate from the simpler instructions
+
+## Download
+
+## Import
+
+## Render
+
+# Updates
+
+Updates are performed on a rolling basis, where either a new OSM pbf is downloaded 
 
 
