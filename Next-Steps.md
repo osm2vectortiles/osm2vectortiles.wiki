@@ -38,9 +38,13 @@ Updates are performed on a rolling basis, where either a new OSM pbf is download
 Here's what you can expect:
 
 Import the Planet into PostGIS: 40hrs
+
 Render the Planet from scratch: 1-2 weeks (highly variable)
+
 Update the Planet with diffs:
+
 Calculate changed tiles:
+
 Render the Planet with just the changed tiles: 
  
 
