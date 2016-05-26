@@ -1,5 +1,3 @@
-# Scaling Up
-
 If you've gotten this far, you've already explored the [documentation](http://osm2vectortiles.org/docs/) and likely have a small import serving a basic webservice. That documentation will get you a nice mbtiles extract for a small area, like a city or province quite quickly.
 
 However, if you're looking to scale up, tiling a large area such as a country or even the planet requires significant compute resources and either requires moving to the cloud or having significant local infrastructure. Typically storage and RAM aren't the limitations (only need 150GB for PostGIS, 50GB for the final MBtiles and perhaps 64GB of RAM for PostGIS) but CPUs are.
