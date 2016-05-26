@@ -35,17 +35,17 @@ Updates are performed on a rolling basis, where either a new OSM pbf is download
 
 # Benchmarks
 
-Here's what you can expect:
+`Here's what you can expect:`
 
-Import the Planet into PostGIS: 40hrs
+`Import the Planet into PostGIS: 40hrs`
 
-Render the Planet from scratch: 1-2 weeks (highly variable)
+`Render the Planet from scratch: 1-2 weeks (highly variable)`
 
-Update the Planet with diffs:
+`Update the Planet with diffs:`
 
-Calculate changed tiles:
+`Calculate changed tiles:`
 
-Render the Planet with just the changed tiles: 
+`Render the Planet with just the changed tiles: `
  
 
 
