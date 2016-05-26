@@ -21,7 +21,7 @@ However, if you're looking to scale up, tiling a large area such as a country or
 
 # Processing
 
-Much of the steps follow the official [documentation](http://osm2vectortiles.org/docs/) but there are points where you will deviate from the simpler instructions
+Much of the steps follow the official [documentation](http://osm2vectortiles.org/docs/) but there are points where you will deviate from the simpler instructions.
 
 ## Download
 
