@@ -122,8 +122,6 @@ Here's what you can expect. Feel free to add your results especially if they sig
 
 `Import the Planet into PostGIS from PBF: 40hrs`
 
-`Generate all the jobs and submit to RabbitMQ: 8hrs`
-
 `Render the Planet MBtiles from scratch: 1-2 weeks to months (highly variable)`
 
 `Update the Planet with PBF diffs:`
