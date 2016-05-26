@@ -45,7 +45,7 @@ This follows the documentation
 6. `docker-compose up import-sql`
 7. Edit docker-compose.yml, setting the BBOX to be "-180, -85, 180, 85" or similar and MAX_ZOOM to be "14"
 
-## Submit Jobs
+## Submit Jobs & Tile
 
 Here you start to deviate from the documentation
 
