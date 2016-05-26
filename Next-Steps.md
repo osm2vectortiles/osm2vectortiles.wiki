@@ -53,12 +53,12 @@ Here you start to deviate from the documentation
 1. `docker-compose run generate-jobs python generate_jobs.py pyramid 0 0 0 --job-zoom=14 > jobs.json` This will take some time. Save the jobs.json file for later so you don't need to regenerate if you need to do a full re-rendering
 2. `docker-compose scale export-worker=8`
 3. `docker-compose up rabbitmq` in a separate tab
-4. `export AMQP_URI=amqp://osm:osm@localhost:5672/` in the main tab
+4. `export AMQP_URI=amqp://osm:osm@localhost:5672/` in the main tab (assuming localhost is where you're running RabbitMQ)
 5. `Install pipecat`
-    1. `wget -O pipecat https://github.com/lukasmartinelli/pipecat/releases/download/v0.2/pipecat_linux_amd64`
-    2. `chmod +x pipecat`
+   1. `wget -O pipecat https://github.com/lukasmartinelli/pipecat/releases/download/v0.2/pipecat_linux_amd64`
+   2. `chmod +x pipecat`
 6. `cat jobs.json | ./pipecat publish jobs`
-7. `docker-compose up export-worker` At which point, you can watch the progress at http://localhost:15672, "Queues" tab.
+7. `docker-compose up export-worker` At which point, you can watch the progress at http://localhost:15672, "Queues" tab. This will likely take awhile!
 8. **[Fix broken tiles]**
 
 ## Merge MBtiles
@@ -91,8 +91,18 @@ You have two options, bring in the diffs or simply drop the PostGIS docker conta
 
 1. Download all the daily changelogs since your last update to current from [here](http://planet.openstreetmap.org/replication/day/) 
 2. **[document this further]**
+
+~or~
+
+1. Download the next OSM PBF
+2. And run:
+   1. `docker-compose up -d postgis`
+   2. `docker-compose up import external`
+   3. `docker-compose up import-osm`
+   4. `docker-compose up import-sql`
+
 3. `docker-compose run changed-tiles`
-4. 
+4. `
 
 ## Changing the Mapping
 
