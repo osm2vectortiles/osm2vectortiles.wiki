@@ -31,6 +31,8 @@ However, if you're looking to scale up, tiling a large area such as a country or
 
 Much of the steps follow the official [documentation](http://osm2vectortiles.org/docs/) but there are points where you will deviate from the simpler instructions.
 
+Assuming you've setup your cluster and haven docker-compose, etc installed.
+
 ## Download
 
 This follows the documentation
@@ -47,6 +49,11 @@ This follows the documentation
 4. `docker-compose up import-external`
 5. `docker-compose up import-osm` (this will take some time)
 6. `docker-compose up import-sql`
+7. Edit docker-compose.yml, setting the BBOX to be "-180, -85, 180, 85" or similar and MAX_ZOOM to be "14"
+
+## Submit Jobs
+
+1. `docker-compose run generate-jobs python generate_jobs.py pyramid 0 0 0 --job-zoom=14 > jobs.json` Save the jobs.json file for later so you won't need to regenerate.
 
 ## Render
 
