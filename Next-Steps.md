@@ -42,7 +42,7 @@ This follows the documentation
 2. `cd osm2vectortiles`
 3. Move planet-latest.osm.pbf to osm2vectortiles/export
 4. `docker-compose up import-external`
-5. `docker-compose up import-osm` (this will take some time)
+5. `docker-compose up import-osm` this will take some time
 6. `docker-compose up import-sql`
 7. Edit docker-compose.yml, setting the BBOX to be "-180, -85, 180, 85" or similar and MAX_ZOOM to be "14"
 
@@ -59,7 +59,7 @@ Here you start to deviate from the documentation
     2. `chmod +x pipecat`
 6. `cat jobs.json | ./pipecat publish jobs`
 7. `docker-compose up export-worker` At which point, you can watch the progress at http://localhost:15672, "Queues" tab.
-8. (Fix broken tiles)
+8. **[Fix broken tiles]**
 
 ## Merge MBtiles
 
@@ -75,19 +75,34 @@ For just the initial Planet MBtiles, you need to merge all the MBtiles. This cur
 8. `mv $(ls | sort -n | head -1) output/planet.mbtiles`
 9. `for i in *.mbtiles; do ./patch $i output/planet.mbtiles; done`
 
+## Cleanup
+
+Once you successfully have a Planet MBtiles rendered, I suggest you cleanup your old Docker containers
+
+1. `$ docker ps -a | grep 'mock' | awk '{print $1}' | xargs --no-run-if-empty docker rm`
+2. `$ docker ps -a | grep 'rabbit' | awk '{print $1}' | xargs --no-run-if-empty docker rm`
+3. ``$ docker ps -a | grep 'export' | awk '{print $1}' | xargs --no-run-if-empty docker rm`
+
 ## Updates
 
 Updates are performed on a rolling basis, where either a new OSM pbf is downloaded or diffs are applied.
+
+You have two options, bring in the diffs or simply drop the PostGIS docker container and start up a new one. To perform diffs:
+
+1. Download all the daily changelogs since your last update to current from [here](http://planet.openstreetmap.org/replication/day/) 
+2. **[document this further]**
+3. `docker-compose run changed-tiles`
+4. 
 
 ## Changing the Mapping
 
 If you do go ahead and change the mapping, you will need to regenerate the base Planet MBtiles
 
-[How to update the mapping here]
+**[How to update the mapping here]**
 
 # Benchmarks
 
-Here's what you can expect. Feel free to add your results if they significantly improve on here and how you achieved it:
+Here's what you can expect. Feel free to add your results especially if they significantly improve the previous results and how you achieved it:
 
 `Import the Planet into PostGIS from PBF: 40hrs`
 
@@ -101,5 +116,4 @@ Here's what you can expect. Feel free to add your results if they significantly 
 
 `Render the Planet with just the changed tiles:`
  
-
 
