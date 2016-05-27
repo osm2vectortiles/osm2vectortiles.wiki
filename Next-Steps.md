@@ -1,4 +1,4 @@
-[For now this assumes a single machine, I'll need some input for AWS setup]
+**[For now this assumes a single machine, I'll need some input for AWS setup]**
 
 If you've gotten this far, you've already explored the [documentation](http://osm2vectortiles.org/docs/) and likely have a small import serving a basic webservice. That documentation will get you a nice mbtiles extract for a small area, like a city or province quite quickly.
 
