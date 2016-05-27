@@ -43,10 +43,11 @@ This follows the documentation
 1. `git clone https://github.com/osm2vectortiles/osm2vectortiles.git`
 2. `cd osm2vectortiles`
 3. Move planet-latest.osm.pbf to osm2vectortiles/export
-4. `docker-compose up import-external`
-5. `docker-compose up import-osm` this will take some time, see Benchmarks below.
-6. `docker-compose up import-sql`
-7. Edit docker-compose.yml, setting the BBOX to be "-180, -85, 180, 85" or similar and MAX_ZOOM to be "14"
+4. `docker-compose up -d postgis`
+5. `docker-compose up import-external`
+6. `docker-compose up import-osm` this will take some time, see Benchmarks below.
+7. `docker-compose up import-sql`
+8. Edit docker-compose.yml, setting the BBOX to be "-180, -85, 180, 85" or similar and MAX_ZOOM to be "14"
 
 ## Submit Jobs & Render
 
