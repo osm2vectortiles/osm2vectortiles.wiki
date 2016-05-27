@@ -91,7 +91,7 @@ Once you successfully have a Planet MBtiles rendered, I suggest you cleanup your
 
 Updates are performed on a rolling basis, where diffs are applied.
 
-1. Use [osmupdate](http://wiki.openstreetmap.org/wiki/Osmupdate) to bring up your old PBF to latest.
+1. Use [osmupdate](http://wiki.openstreetmap.org/wiki/Osmupdate) to bring up your old PBF to latest. **[[Please bring in dockerfile for the osmupdate container]]**
 2. **[document this further]**
 3. `docker-compose run changed-tiles`
 4. `docker-compose scale export-worker=8`
