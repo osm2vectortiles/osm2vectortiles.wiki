@@ -19,7 +19,7 @@ The following instructions are an attempt to merge the bits and pieces of issues
 2. Generate jobs and submit to be processed (eg: RabbitMQ, Beanstalk, etc.)
 3. Render the first planet MBtiles. All job MBtiles are stored on some shared storage (eg: S3, mock-S3, NFS ...)
 4. Merge each of the distributed MBtiles into the main Planet MBtiles
-5. Update the OSM PostGIS import with the latest diffs or a new import
+5. Update the OSM PostGIS import with the latest diffs
 6. Use `docker-compose up changed-tiles` to get a list of changed tiles and only render those
 7. Submit these changed tiles to be processed
 8. Only if the base mapping changes do you re-render the entire planet MBtiles
