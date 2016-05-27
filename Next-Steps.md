@@ -98,9 +98,10 @@ Updates are performed on a rolling basis, where diffs are applied.
 3. `docker-compose run changed-tiles`
 4. `docker-compose scale export-worker=8`
 5. `docker-compose up rabbitmq`
-6. `cat export/tiles.txt | ./pipecat publish jobs`
-7. `docker-compose up export-worker` again, this may take some time!
-8. Merge:
+6. `export AMQP_URI=amqp://osm:osm@localhost:5672/`
+7. `cat export/tiles.txt | ./pipecat publish jobs`
+8. `docker-compose up export-worker` again, this may take some time!
+9. Merge:
    1. `sudo apt-get install sqlite3`
    2. `export MOCKS3_URI=http://localhost:[port]/osm2vectortiles-jobs`
    3. Make sure your current working directory is clean of previous merge jobs
