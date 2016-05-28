@@ -94,7 +94,8 @@ Once you successfully have a Planet MBtiles rendered, I suggest you cleanup your
 
 Updates are performed on a rolling basis, where diffs are applied.
 
-1. `docker-compose run import-osm bash import-osmupdate.sh` This may take some time to get all the changelogs
+1. `docker-compose run import-osm bash import-osmupdate.sh` This may take some time to get all the changelogs. At this point if you connect the osm database, you should see a single timestamp on a table with `select distinct timestamp from osm_road_geometry`
+2. `docker-compose run import-osm bash import-diff.sh`
 3. `docker-compose run changed-tiles`
 4. `docker-compose scale export-worker=8`
 5. `docker-compose up rabbitmq`
