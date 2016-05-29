@@ -104,7 +104,7 @@ Updates are performed on a rolling basis, where diffs are applied.
 6. `export AMQP_URI=amqp://osm:osm@localhost:5672/`
 7. `cat jobs.json | ./pipecat publish jobs`
 8. `docker-compose up export-worker` again, this may take some time!
-9. Merge:
+9. Merge **['docker-compose run merge-jobs']**:
    1. `sudo apt-get install sqlite3`
    2. `export MOCKS3_URI=http://localhost:[port]/osm2vectortiles-jobs`
    3. Make sure your current working directory is clean of previous merge jobs
