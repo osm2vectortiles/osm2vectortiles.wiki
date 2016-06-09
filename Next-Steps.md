@@ -57,7 +57,7 @@ These next steps can be performed separately on each node, whereby they have uni
 
 **[what differences and substeps do you have for Amazon AWS?]**
 
-1. `docker-compose run generate-jobs python generate_jobs.py pyramid 0 0 0 --job-zoom=14 > jobs.json` **[is this correct? how do you structure your jobs? Sounds like you do 8-14 as one job, 65536 jobs, so something like a for loop of 0..255, 0..255 just adding on new jobs to jobs.json]** This will take some time. Save the jobs.json file for later so you don't need to regenerate if you need to do a full re-rendering
+1. `docker-compose run generate-jobs python generate_jobs.py pyramid 0 0 0 --job-zoom=8 > jobs.json` This will take some time. Save the jobs.json file for later so you don't need to regenerate if you need to do a full re-rendering
 2. `docker-compose scale export-worker=8`
 3. `docker-compose up rabbitmq` in a separate tab
 4. `export AMQP_URI=amqp://osm:osm@localhost:5672/` in the main tab (assuming localhost:5672 is where you're running RabbitMQ)
